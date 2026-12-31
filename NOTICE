@@ -1,0 +1,12 @@
+# NOTICE
+
+This repository is an adapted work.
+
+- Upstream: https://github.com/NVIDIA/SkillSpector (Apache License 2.0)
+- Upstream version: 2.14.0 (commit snapshot referenced on 2026-12-31)
+- Changes: renamed package/module/CLI identifiers (skillspector -> prompt_injection),
+  replaced project URLs and external documentation links, rewrote README,
+  replaced the docs landing page, and removed upstream CI/editor integration files.
+- Copyright notices and the LICENSE file from the upstream project are retained.
+
+Original copyright: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES.

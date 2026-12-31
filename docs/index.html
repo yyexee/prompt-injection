@@ -1,23 +1,26 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8">
-<title>提示词注入 — Scan AI agent skills and prompts for prompt-injection holes</title>
-<meta name="description" content="提示词注入：Scan AI agent skills and prompts for prompt-injection holes。Scans SKILL.md and prompt files for injection patterns；Risk score per finding + plain report。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提示词注入 — AI agent skills 的注入扫描器（PromptInjection）</title>
+<meta name="description" content="提示词注入（PromptInjection）：扫描 AI agent skills 与提示词文件里的 prompt injection 风险——71 条模式 / 17 类，静态 + 可选 LLM 分析，输出 JSON / Markdown / SARIF 报告与 0–100 风险分。">
 <link rel="canonical" href="https://yyexee.github.io/prompt-injection/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="提示词注入 — Scan AI agent skills and prompts for prompt-injection holes">
-<meta property="og:description" content="提示词注入：Scan AI agent skills and prompts for prompt-injection holes">
+<meta property="og:title" content="提示词注入 — PromptInjection">
+<meta property="og:description" content="提示词注入：扫描 AI agent skills / prompt 文件的注入风险">
 <meta property="og:url" content="https://yyexee.github.io/prompt-injection/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"prompt-injection","description":"Scan AI agent skills and prompts for prompt-injection holes","applicationCategory":"DeveloperApplication","keywords":"提示词注入","url":"https://yyexee.github.io/prompt-injection/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PromptInjection","description":"Prompt injection scanner for AI agent skills and prompt files","applicationCategory":"DeveloperApplication","keywords":"提示词注入, prompt injection","url":"https://yyexee.github.io/prompt-injection/"}</script>
 <style>body{margin:0;font-family:-apple-system,Segoe UI,Microsoft YaHei,sans-serif;background:#0d1117;color:#e6edf3}header{padding:14px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d}.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#1f6feb;color:#fff;font-size:12px;text-decoration:none;margin-left:6px}main{max-width:920px;margin:0 auto;padding:36px 20px}h1{font-size:34px;margin:0 0 8px}h2{margin-top:34px;border-bottom:1px solid #30363d;padding-bottom:6px}code,pre{background:#161b22;border-radius:6px}pre{padding:14px;overflow:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:14px}footer{border-top:1px solid #30363d;padding:20px;text-align:center;color:#8b949e;font-size:12px}a{color:#58a6ff}</style></head><body>
 <header><b>prompt-injection</b><span><a class="pill" href="https://t.me/DHSpojia">Group DHSpojia</a><a class="pill" href="https://t.me/YYshentou">Channel YYshentou</a><a href="https://t.me/yyexe" aria-label="Telegram @yyexe">✈</a> <a href="#" title="Discord: yyexee (click to copy)" onclick="navigator.clipboard.writeText('yyexee');return false">🎮</a></span></header>
 <main>
-<h1>提示词注入</h1><p><b>Scan AI agent skills and prompts for prompt-injection holes</b></p>
-<p>🔥 提示词注入 — self-tested · always-latest releases + free beta channel</p>
+<h1>提示词注入 · PromptInjection</h1>
+<p><b>AI agent skills 与提示词文件的注入扫描器 — 71 条漏洞模式 / 17 类风险，静态 + 可选 LLM 语义分析</b></p>
 <h2>What it does</h2>
-<div class="cards"><div class="card">Scans SKILL.md and prompt files for injection patterns</div><div class="card">Risk score per finding + plain report</div><div class="card">CLI + JSON output</div><div class="card">Works on any repo or prompt folder</div></div>
+<div class="cards"><div class="card">多格式输入：Git 仓库 / URL / zip / 目录 / 单文件</div><div class="card">71 条漏洞模式，17 个类别（prompt injection / 数据外泄 / 提权 / 供应链 / MCP / YARA / 污点）</div><div class="card">输出 Terminal / JSON / Markdown / SARIF + 0–100 风险分</div><div class="card">基线/指纹抑制误报，只看新问题</div></div>
 <h2>Quick start</h2><pre><code>git clone https://github.com/yyexee/prompt-injection
 cd prompt-injection
-python -m prompt_injection scan ./skills</code></pre>
-<h2>FAQ</h2><details><summary>提示词注入 是什么？</summary><p>Scan AI agent skills and prompts for prompt-injection holes</p></details><details><summary>本地运行吗？</summary><p>是，全部本地运行。</p></details><details><summary>有免费内测吗？</summary><p>有，在 Telegram 群。</p></details>
+python -m pip install -e .
+prompt_injection scan ./my-skill/ --no-llm
+prompt_injection scan ./my-skill/ --no-llm --format json --output report.json</code></pre>
+<h2>FAQ</h2><details open><summary>提示词注入是什么？</summary><p>在安装 AI agent skill（SKILL.md / 提示词文件）之前，扫描其中的 prompt injection 与恶意模式。</p></details><details open><summary>需要 LLM 吗？</summary><p>不需要 — 默认静态分析（AST / 污点 / YARA / 71 条模式）。可选 --llm 做语义分析。</p></details><details open><summary>输出什么？</summary><p>Terminal / JSON / Markdown / SARIF，含 0–100 风险分与严重度。</p></details>
 <h2 id="community">Community</h2><p><a href="https://t.me/DHSpojia">Group DHSpojia</a> · <a href="https://t.me/YYshentou">Channel YYshentou</a> · <a href="https://t.me/yyexe">Telegram @yyexe</a> · Discord: yyexee</p>
-</main><footer>Educational use only.</footer></body></html>
+</main><footer>Apache-2.0 · Adapted from a public Apache-2.0 project, see NOTICE.</footer></body></html>
